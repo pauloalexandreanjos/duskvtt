@@ -1,0 +1,530 @@
+{
+  "texture": {
+    "name": "duskui-components",
+    "file": "vtt-components.png"
+  },
+  "frames": {
+    "btn-default": {
+      "x": 0,
+      "y": 0,
+      "width": 192,
+      "height": 96
+    },
+    "btn-default-hover": {
+      "x": 192,
+      "y": 0,
+      "width": 192,
+      "height": 96
+    },
+    "btn-default-clicked": {
+      "x": 384,
+      "y": 0,
+      "width": 192,
+      "height": 96
+    },
+    "btn-alt": {
+      "x": 0,
+      "y": 96,
+      "width": 192,
+      "height": 96
+    },
+    "btn-alt-hover": {
+      "x": 192,
+      "y": 96,
+      "width": 192,
+      "height": 96
+    },
+    "btn-alt-clicked": {
+      "x": 384,
+      "y": 96,
+      "width": 192,
+      "height": 96
+    },
+    "input": {
+      "x": 0,
+      "y": 192,
+      "width": 192,
+      "height": 96
+    },
+    "btn-simple": {
+      "x": 0,
+      "y": 288,
+      "width": 96,
+      "height": 96
+    },
+    "btn-simple-hover": {
+      "x": 96,
+      "y": 288,
+      "width": 96,
+      "height": 96
+    },
+    "btn-simple-clicked": {
+      "x": 192,
+      "y": 288,
+      "width": 96,
+      "height": 96
+    },
+    "combo-arrow": {
+      "x": 0,
+      "y": 384,
+      "width": 96,
+      "height": 96
+    },
+    "close": {
+      "x": 96,
+      "y": 384,
+      "width": 96,
+      "height": 96
+    },
+    "new": {
+      "x": 192,
+      "y": 384,
+      "width": 96,
+      "height": 96
+    },
+    "plus": {
+      "x": 288,
+      "y": 384,
+      "width": 96,
+      "height": 96
+    },
+    "minus": {
+      "x": 384,
+      "y": 384,
+      "width": 96,
+      "height": 96
+    },
+    "checkbox": {
+      "x": 480,
+      "y": 384,
+      "width": 96,
+      "height": 96
+    },
+    "check-mark": {
+      "x": 576,
+      "y": 384,
+      "width": 96,
+      "height": 96
+    },
+    "swap": {
+      "x": 672,
+      "y": 384,
+      "width": 96,
+      "height": 96
+    },
+    "door-open": {
+      "x": 0,
+      "y": 480,
+      "width": 96,
+      "height": 96
+    },
+    "door-closed": {
+      "x": 96,
+      "y": 480,
+      "width": 96,
+      "height": 96
+    },
+    "clipboard": {
+      "x": 192,
+      "y": 480,
+      "width": 96,
+      "height": 96
+    },
+    "music-note": {
+      "x": 288,
+      "y": 480,
+      "width": 96,
+      "height": 96
+    },
+    "arrow-down-left": {
+      "x": 384,
+      "y": 480,
+      "width": 96,
+      "height": 96
+    },
+    "arrow-up-right": {
+      "x": 480,
+      "y": 480,
+      "width": 96,
+      "height": 96
+    },
+    "hammer": {
+      "x": 576,
+      "y": 480,
+      "width": 96,
+      "height": 96
+    },
+    "map": {
+      "x": 672,
+      "y": 480,
+      "width": 96,
+      "height": 96
+    },
+    "torch": {
+      "x": 0,
+      "y": 576,
+      "width": 96,
+      "height": 96
+    },
+    "wizard": {
+      "x": 96,
+      "y": 576,
+      "width": 96,
+      "height": 96
+    },
+    "dice": {
+      "x": 192,
+      "y": 576,
+      "width": 96,
+      "height": 96
+    },
+    "dice-cancel": {
+      "x": 288,
+      "y": 576,
+      "width": 96,
+      "height": 96
+    },
+    "pause": {
+      "x": 0,
+      "y": 672,
+      "width": 96,
+      "height": 96
+    },
+    "play": {
+      "x": 96,
+      "y": 672,
+      "width": 96,
+      "height": 96
+    },
+    "stop": {
+      "x": 192,
+      "y": 672,
+      "width": 96,
+      "height": 96
+    },
+    "next": {
+      "x": 288,
+      "y": 672,
+      "width": 96,
+      "height": 96
+    },
+    "previous": {
+      "x": 384,
+      "y": 672,
+      "width": 96,
+      "height": 96
+    },
+    "volume": {
+      "x": 480,
+      "y": 672,
+      "width": 96,
+      "height": 96
+    },
+    "mute": {
+      "x": 576,
+      "y": 672,
+      "width": 96,
+      "height": 96
+    },
+    "music-progress-track": {
+      "x": 0,
+      "y": 772,
+      "width": 288,
+      "height": 36
+    },
+    "music-progress-fill": {
+      "x": 40,
+      "y": 824,
+      "width": 96,
+      "height": 11
+    },
+    "music-progress-background": {
+      "x": 144,
+      "y": 784,
+      "width": 104,
+      "height": 12
+    }
+  },
+  "states": {
+    "btn-default": {
+      "frames": [
+        "btn-default"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "btn-default-hover": {
+      "frames": [
+        "btn-default-hover"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "btn-default-clicked": {
+      "frames": [
+        "btn-default-clicked"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "btn-alt": {
+      "frames": [
+        "btn-alt"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "btn-alt-hover": {
+      "frames": [
+        "btn-alt-hover"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "btn-alt-clicked": {
+      "frames": [
+        "btn-alt-clicked"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "input": {
+      "frames": [
+        "input"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "btn-simple": {
+      "frames": [
+        "btn-simple"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "btn-simple-hover": {
+      "frames": [
+        "btn-simple-hover"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "btn-simple-clicked": {
+      "frames": [
+        "btn-simple-clicked"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "combo-arrow": {
+      "frames": [
+        "combo-arrow"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "close": {
+      "frames": [
+        "close"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "new": {
+      "frames": [
+        "new"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "plus": {
+      "frames": [
+        "plus"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "minus": {
+      "frames": [
+        "minus"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "checkbox": {
+      "frames": [
+        "checkbox"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "check-mark": {
+      "frames": [
+        "check-mark"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "swap": {
+      "frames": [
+        "swap"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "door-open": {
+      "frames": [
+        "door-open"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "door-closed": {
+      "frames": [
+        "door-closed"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "clipboard": {
+      "frames": [
+        "clipboard"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "music-note": {
+      "frames": [
+        "music-note"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "arrow-down-left": {
+      "frames": [
+        "arrow-down-left"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "arrow-up-right": {
+      "frames": [
+        "arrow-up-right"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "hammer": {
+      "frames": [
+        "hammer"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "map": {
+      "frames": [
+        "map"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "torch": {
+      "frames": [
+        "torch"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "wizard": {
+      "frames": [
+        "wizard"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "dice": {
+      "frames": [
+        "dice"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "dice-cancel": {
+      "frames": [
+        "dice-cancel"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "pause": {
+      "frames": [
+        "pause"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "play": {
+      "frames": [
+        "play"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "stop": {
+      "frames": [
+        "stop"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "next": {
+      "frames": [
+        "next"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "previous": {
+      "frames": [
+        "previous"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "volume": {
+      "frames": [
+        "volume"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "mute": {
+      "frames": [
+        "mute"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "music-progress-track": {
+      "frames": [
+        "music-progress-track"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "music-progress-fill": {
+      "frames": [
+        "music-progress-fill"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    },
+    "music-progress-background": {
+      "frames": [
+        "music-progress-background"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    }
+  }
+}

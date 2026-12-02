@@ -1,0 +1,1219 @@
+{
+  "texture": {
+    "name": "duskvtt-items",
+    "file": "items.png"
+  },
+  "frames": {
+    "leather-hood": {
+      "x": 0,
+      "y": 0,
+      "width": 155,
+      "height": 162
+    },
+    "leather-cap": {
+      "x": 155,
+      "y": 0,
+      "width": 147,
+      "height": 162
+    },
+    "steel-helmet": {
+      "x": 302,
+      "y": 0,
+      "width": 144,
+      "height": 162
+    },
+    "great-helm": {
+      "x": 446,
+      "y": 0,
+      "width": 146,
+      "height": 162
+    },
+    "winged-helm": {
+      "x": 592,
+      "y": 0,
+      "width": 146,
+      "height": 162
+    },
+    "wizard-hat": {
+      "x": 738,
+      "y": 0,
+      "width": 149,
+      "height": 162
+    },
+    "crown": {
+      "x": 887,
+      "y": 0,
+      "width": 145,
+      "height": 162
+    },
+    "ruby-ring": {
+      "x": 1032,
+      "y": 0,
+      "width": 142,
+      "height": 162
+    },
+    "sapphire-ring": {
+      "x": 1174,
+      "y": 0,
+      "width": 120,
+      "height": 162
+    },
+    "emerald-ring": {
+      "x": 1294,
+      "y": 0,
+      "width": 121,
+      "height": 162
+    },
+    "sun-amulet": {
+      "x": 1415,
+      "y": 0,
+      "width": 121,
+      "height": 162
+    },
+    "tunic": {
+      "x": 0,
+      "y": 162,
+      "width": 155,
+      "height": 158
+    },
+    "leather-armor": {
+      "x": 155,
+      "y": 162,
+      "width": 147,
+      "height": 158
+    },
+    "studded-armor": {
+      "x": 302,
+      "y": 162,
+      "width": 144,
+      "height": 158
+    },
+    "chainmail": {
+      "x": 446,
+      "y": 162,
+      "width": 146,
+      "height": 158
+    },
+    "plate-armor": {
+      "x": 592,
+      "y": 162,
+      "width": 146,
+      "height": 158
+    },
+    "ornate-plate": {
+      "x": 738,
+      "y": 162,
+      "width": 149,
+      "height": 158
+    },
+    "wizard-robe": {
+      "x": 887,
+      "y": 162,
+      "width": 145,
+      "height": 158
+    },
+    "round-shield": {
+      "x": 1032,
+      "y": 162,
+      "width": 142,
+      "height": 158
+    },
+    "lion-shield": {
+      "x": 1174,
+      "y": 162,
+      "width": 120,
+      "height": 158
+    },
+    "iron-shield": {
+      "x": 1294,
+      "y": 162,
+      "width": 121,
+      "height": 158
+    },
+    "ornate-shield": {
+      "x": 1415,
+      "y": 162,
+      "width": 121,
+      "height": 158
+    },
+    "sword": {
+      "x": 0,
+      "y": 320,
+      "width": 155,
+      "height": 128
+    },
+    "longsword": {
+      "x": 155,
+      "y": 320,
+      "width": 147,
+      "height": 128
+    },
+    "magic-sword": {
+      "x": 302,
+      "y": 320,
+      "width": 144,
+      "height": 128
+    },
+    "scimitar": {
+      "x": 446,
+      "y": 320,
+      "width": 146,
+      "height": 128
+    },
+    "iron-sword": {
+      "x": 592,
+      "y": 320,
+      "width": 146,
+      "height": 128
+    },
+    "double-axe": {
+      "x": 738,
+      "y": 320,
+      "width": 149,
+      "height": 128
+    },
+    "battleaxe": {
+      "x": 887,
+      "y": 320,
+      "width": 145,
+      "height": 128
+    },
+    "hand-axe": {
+      "x": 1032,
+      "y": 320,
+      "width": 142,
+      "height": 128
+    },
+    "mace": {
+      "x": 1174,
+      "y": 320,
+      "width": 120,
+      "height": 128
+    },
+    "flail": {
+      "x": 1294,
+      "y": 320,
+      "width": 121,
+      "height": 128
+    },
+    "spear": {
+      "x": 1415,
+      "y": 320,
+      "width": 121,
+      "height": 128
+    },
+    "bow": {
+      "x": 0,
+      "y": 448,
+      "width": 155,
+      "height": 128
+    },
+    "red-bow": {
+      "x": 155,
+      "y": 448,
+      "width": 147,
+      "height": 128
+    },
+    "crossbow": {
+      "x": 302,
+      "y": 448,
+      "width": 144,
+      "height": 128
+    },
+    "quiver": {
+      "x": 446,
+      "y": 448,
+      "width": 146,
+      "height": 128
+    },
+    "short-spear": {
+      "x": 592,
+      "y": 448,
+      "width": 146,
+      "height": 128
+    },
+    "orb-staff": {
+      "x": 738,
+      "y": 448,
+      "width": 149,
+      "height": 128
+    },
+    "crystal-staff": {
+      "x": 887,
+      "y": 448,
+      "width": 145,
+      "height": 128
+    },
+    "fire-staff": {
+      "x": 1032,
+      "y": 448,
+      "width": 142,
+      "height": 128
+    },
+    "nature-staff": {
+      "x": 1174,
+      "y": 448,
+      "width": 120,
+      "height": 128
+    },
+    "red-spellbook": {
+      "x": 1294,
+      "y": 448,
+      "width": 121,
+      "height": 128
+    },
+    "blue-spellbook": {
+      "x": 1415,
+      "y": 448,
+      "width": 121,
+      "height": 128
+    },
+    "red-potion": {
+      "x": 0,
+      "y": 576,
+      "width": 118,
+      "height": 118
+    },
+    "blue-potion": {
+      "x": 118,
+      "y": 576,
+      "width": 118,
+      "height": 118
+    },
+    "green-potion": {
+      "x": 236,
+      "y": 576,
+      "width": 118,
+      "height": 118
+    },
+    "purple-potion": {
+      "x": 354,
+      "y": 576,
+      "width": 119,
+      "height": 118
+    },
+    "yellow-potion": {
+      "x": 473,
+      "y": 576,
+      "width": 118,
+      "height": 118
+    },
+    "magenta-potion": {
+      "x": 591,
+      "y": 576,
+      "width": 118,
+      "height": 118
+    },
+    "mushroom": {
+      "x": 709,
+      "y": 576,
+      "width": 118,
+      "height": 118
+    },
+    "leaves": {
+      "x": 827,
+      "y": 576,
+      "width": 118,
+      "height": 118
+    },
+    "blue-flowers": {
+      "x": 945,
+      "y": 576,
+      "width": 118,
+      "height": 118
+    },
+    "berries": {
+      "x": 1063,
+      "y": 576,
+      "width": 119,
+      "height": 118
+    },
+    "purple-crystal": {
+      "x": 1182,
+      "y": 576,
+      "width": 118,
+      "height": 118
+    },
+    "gold-ingot": {
+      "x": 1300,
+      "y": 576,
+      "width": 118,
+      "height": 118
+    },
+    "red-gem": {
+      "x": 1418,
+      "y": 576,
+      "width": 118,
+      "height": 118
+    },
+    "backpack": {
+      "x": 0,
+      "y": 694,
+      "width": 128,
+      "height": 112
+    },
+    "bedroll": {
+      "x": 128,
+      "y": 694,
+      "width": 128,
+      "height": 112
+    },
+    "satchel": {
+      "x": 256,
+      "y": 694,
+      "width": 128,
+      "height": 112
+    },
+    "coin-pouch": {
+      "x": 384,
+      "y": 694,
+      "width": 128,
+      "height": 112
+    },
+    "rope": {
+      "x": 512,
+      "y": 694,
+      "width": 128,
+      "height": 112
+    },
+    "lantern": {
+      "x": 640,
+      "y": 694,
+      "width": 128,
+      "height": 112
+    },
+    "torch": {
+      "x": 768,
+      "y": 694,
+      "width": 128,
+      "height": 112
+    },
+    "hourglass": {
+      "x": 896,
+      "y": 694,
+      "width": 128,
+      "height": 112
+    },
+    "map": {
+      "x": 1024,
+      "y": 694,
+      "width": 128,
+      "height": 112
+    },
+    "compass": {
+      "x": 1152,
+      "y": 694,
+      "width": 128,
+      "height": 112
+    },
+    "scroll": {
+      "x": 1280,
+      "y": 694,
+      "width": 128,
+      "height": 112
+    },
+    "sealed-letter": {
+      "x": 1408,
+      "y": 694,
+      "width": 128,
+      "height": 112
+    },
+    "wood-chest": {
+      "x": 0,
+      "y": 806,
+      "width": 128,
+      "height": 104
+    },
+    "iron-chest": {
+      "x": 128,
+      "y": 806,
+      "width": 128,
+      "height": 104
+    },
+    "jeweled-chest": {
+      "x": 256,
+      "y": 806,
+      "width": 128,
+      "height": 104
+    },
+    "key": {
+      "x": 384,
+      "y": 806,
+      "width": 128,
+      "height": 104
+    },
+    "keyring": {
+      "x": 512,
+      "y": 806,
+      "width": 128,
+      "height": 104
+    },
+    "lockpicks": {
+      "x": 640,
+      "y": 806,
+      "width": 128,
+      "height": 104
+    },
+    "bear-trap": {
+      "x": 768,
+      "y": 806,
+      "width": 128,
+      "height": 104
+    },
+    "hook": {
+      "x": 896,
+      "y": 806,
+      "width": 128,
+      "height": 104
+    },
+    "cauldron": {
+      "x": 1024,
+      "y": 806,
+      "width": 128,
+      "height": 104
+    },
+    "campfire": {
+      "x": 1152,
+      "y": 806,
+      "width": 128,
+      "height": 104
+    },
+    "tent": {
+      "x": 1280,
+      "y": 806,
+      "width": 128,
+      "height": 104
+    },
+    "wheel": {
+      "x": 1408,
+      "y": 806,
+      "width": 128,
+      "height": 104
+    },
+    "ham": {
+      "x": 0,
+      "y": 910,
+      "width": 128,
+      "height": 114
+    },
+    "bread": {
+      "x": 128,
+      "y": 910,
+      "width": 128,
+      "height": 114
+    },
+    "cheese": {
+      "x": 256,
+      "y": 910,
+      "width": 128,
+      "height": 114
+    },
+    "apple": {
+      "x": 384,
+      "y": 910,
+      "width": 128,
+      "height": 114
+    },
+    "grapes": {
+      "x": 512,
+      "y": 910,
+      "width": 128,
+      "height": 114
+    },
+    "fish": {
+      "x": 640,
+      "y": 910,
+      "width": 128,
+      "height": 114
+    },
+    "drumstick": {
+      "x": 768,
+      "y": 910,
+      "width": 128,
+      "height": 114
+    },
+    "beer": {
+      "x": 896,
+      "y": 910,
+      "width": 128,
+      "height": 114
+    },
+    "oil-flask": {
+      "x": 1024,
+      "y": 910,
+      "width": 128,
+      "height": 114
+    },
+    "mortar": {
+      "x": 1152,
+      "y": 910,
+      "width": 128,
+      "height": 114
+    },
+    "herbs": {
+      "x": 1280,
+      "y": 910,
+      "width": 128,
+      "height": 114
+    },
+    "skull": {
+      "x": 1408,
+      "y": 910,
+      "width": 128,
+      "height": 114
+    }
+  },
+  "states": {
+    "leather-hood-idle": {
+      "frames": [
+        "leather-hood"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "leather-cap-idle": {
+      "frames": [
+        "leather-cap"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "steel-helmet-idle": {
+      "frames": [
+        "steel-helmet"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "great-helm-idle": {
+      "frames": [
+        "great-helm"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "winged-helm-idle": {
+      "frames": [
+        "winged-helm"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "wizard-hat-idle": {
+      "frames": [
+        "wizard-hat"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "crown-idle": {
+      "frames": [
+        "crown"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "ruby-ring-idle": {
+      "frames": [
+        "ruby-ring"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "sapphire-ring-idle": {
+      "frames": [
+        "sapphire-ring"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "emerald-ring-idle": {
+      "frames": [
+        "emerald-ring"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "sun-amulet-idle": {
+      "frames": [
+        "sun-amulet"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "tunic-idle": {
+      "frames": [
+        "tunic"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "leather-armor-idle": {
+      "frames": [
+        "leather-armor"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "studded-armor-idle": {
+      "frames": [
+        "studded-armor"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "chainmail-idle": {
+      "frames": [
+        "chainmail"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "plate-armor-idle": {
+      "frames": [
+        "plate-armor"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "ornate-plate-idle": {
+      "frames": [
+        "ornate-plate"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "wizard-robe-idle": {
+      "frames": [
+        "wizard-robe"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "round-shield-idle": {
+      "frames": [
+        "round-shield"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "lion-shield-idle": {
+      "frames": [
+        "lion-shield"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "iron-shield-idle": {
+      "frames": [
+        "iron-shield"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "ornate-shield-idle": {
+      "frames": [
+        "ornate-shield"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "sword-idle": {
+      "frames": [
+        "sword"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "longsword-idle": {
+      "frames": [
+        "longsword"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "magic-sword-idle": {
+      "frames": [
+        "magic-sword"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "scimitar-idle": {
+      "frames": [
+        "scimitar"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "iron-sword-idle": {
+      "frames": [
+        "iron-sword"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "double-axe-idle": {
+      "frames": [
+        "double-axe"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "battleaxe-idle": {
+      "frames": [
+        "battleaxe"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "hand-axe-idle": {
+      "frames": [
+        "hand-axe"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "mace-idle": {
+      "frames": [
+        "mace"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "flail-idle": {
+      "frames": [
+        "flail"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "spear-idle": {
+      "frames": [
+        "spear"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "bow-idle": {
+      "frames": [
+        "bow"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "red-bow-idle": {
+      "frames": [
+        "red-bow"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "crossbow-idle": {
+      "frames": [
+        "crossbow"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "quiver-idle": {
+      "frames": [
+        "quiver"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "short-spear-idle": {
+      "frames": [
+        "short-spear"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "orb-staff-idle": {
+      "frames": [
+        "orb-staff"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "crystal-staff-idle": {
+      "frames": [
+        "crystal-staff"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "fire-staff-idle": {
+      "frames": [
+        "fire-staff"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "nature-staff-idle": {
+      "frames": [
+        "nature-staff"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "red-spellbook-idle": {
+      "frames": [
+        "red-spellbook"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "blue-spellbook-idle": {
+      "frames": [
+        "blue-spellbook"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "red-potion-idle": {
+      "frames": [
+        "red-potion"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "blue-potion-idle": {
+      "frames": [
+        "blue-potion"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "green-potion-idle": {
+      "frames": [
+        "green-potion"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "purple-potion-idle": {
+      "frames": [
+        "purple-potion"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "yellow-potion-idle": {
+      "frames": [
+        "yellow-potion"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "magenta-potion-idle": {
+      "frames": [
+        "magenta-potion"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "mushroom-idle": {
+      "frames": [
+        "mushroom"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "leaves-idle": {
+      "frames": [
+        "leaves"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "blue-flowers-idle": {
+      "frames": [
+        "blue-flowers"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "berries-idle": {
+      "frames": [
+        "berries"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "purple-crystal-idle": {
+      "frames": [
+        "purple-crystal"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "gold-ingot-idle": {
+      "frames": [
+        "gold-ingot"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "red-gem-idle": {
+      "frames": [
+        "red-gem"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "backpack-idle": {
+      "frames": [
+        "backpack"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "bedroll-idle": {
+      "frames": [
+        "bedroll"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "satchel-idle": {
+      "frames": [
+        "satchel"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "coin-pouch-idle": {
+      "frames": [
+        "coin-pouch"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "rope-idle": {
+      "frames": [
+        "rope"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "lantern-idle": {
+      "frames": [
+        "lantern"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "torch-idle": {
+      "frames": [
+        "torch"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "hourglass-idle": {
+      "frames": [
+        "hourglass"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "map-idle": {
+      "frames": [
+        "map"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "compass-idle": {
+      "frames": [
+        "compass"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "scroll-idle": {
+      "frames": [
+        "scroll"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "sealed-letter-idle": {
+      "frames": [
+        "sealed-letter"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "wood-chest-idle": {
+      "frames": [
+        "wood-chest"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "iron-chest-idle": {
+      "frames": [
+        "iron-chest"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "jeweled-chest-idle": {
+      "frames": [
+        "jeweled-chest"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "key-idle": {
+      "frames": [
+        "key"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "keyring-idle": {
+      "frames": [
+        "keyring"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "lockpicks-idle": {
+      "frames": [
+        "lockpicks"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "bear-trap-idle": {
+      "frames": [
+        "bear-trap"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "hook-idle": {
+      "frames": [
+        "hook"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "cauldron-idle": {
+      "frames": [
+        "cauldron"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "campfire-idle": {
+      "frames": [
+        "campfire"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "tent-idle": {
+      "frames": [
+        "tent"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "wheel-idle": {
+      "frames": [
+        "wheel"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "ham-idle": {
+      "frames": [
+        "ham"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "bread-idle": {
+      "frames": [
+        "bread"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "cheese-idle": {
+      "frames": [
+        "cheese"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "apple-idle": {
+      "frames": [
+        "apple"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "grapes-idle": {
+      "frames": [
+        "grapes"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "fish-idle": {
+      "frames": [
+        "fish"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "drumstick-idle": {
+      "frames": [
+        "drumstick"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "beer-idle": {
+      "frames": [
+        "beer"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "oil-flask-idle": {
+      "frames": [
+        "oil-flask"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "mortar-idle": {
+      "frames": [
+        "mortar"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "herbs-idle": {
+      "frames": [
+        "herbs"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "skull-idle": {
+      "frames": [
+        "skull"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    }
+  }
+}

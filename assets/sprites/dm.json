@@ -1,0 +1,32 @@
+{
+  "texture": { "name": "duskvtt-dm", "file": "dm.png" },
+  "frames": {
+    "dm-01": {"x": 0, "y": 318, "width": 221, "height": 245},
+    "dm-02": {"x": 221, "y": 318, "width": 222, "height": 245},
+    "dm-03": {"x": 443, "y": 318, "width": 222, "height": 245},
+    "dm-04": {"x": 665, "y": 318, "width": 222, "height": 245},
+    "dm-05": {"x": 887, "y": 318, "width": 221, "height": 245},
+    "dm-06": {"x": 1108, "y": 318, "width": 222, "height": 245},
+    "dm-07": {"x": 1330, "y": 318, "width": 222, "height": 245},
+    "dm-08": {"x": 1552, "y": 318, "width": 222, "height": 245}
+  },
+  "states": {
+    "dm-01": {"frames": ["dm-01"], "frame_duration_ms": 1000, "loop": false},
+    "dm-02": {"frames": ["dm-02"], "frame_duration_ms": 1000, "loop": false},
+    "dm-03": {"frames": ["dm-03"], "frame_duration_ms": 1000, "loop": false},
+    "dm-04": {"frames": ["dm-04"], "frame_duration_ms": 1000, "loop": false},
+    "dm-05": {"frames": ["dm-05"], "frame_duration_ms": 1000, "loop": false},
+    "dm-06": {"frames": ["dm-06"], "frame_duration_ms": 1000, "loop": false},
+    "dm-07": {"frames": ["dm-07"], "frame_duration_ms": 1000, "loop": false},
+    "dm-08": {"frames": ["dm-08"], "frame_duration_ms": 1000, "loop": false},
+    "idle": {"frames": ["dm-01"], "frame_duration_ms": 1000, "loop": false},
+    "thinking": {"frames": ["dm-02"], "frame_duration_ms": 1000, "loop": false},
+    "eyes-closed": {"frames": ["dm-03"], "frame_duration_ms": 1000, "loop": false},
+    "smiling": {"frames": ["dm-04"], "frame_duration_ms": 1000, "loop": false},
+    "talking": {"frames": ["dm-05"], "frame_duration_ms": 1000, "loop": false},
+    "laughing": {"frames": ["dm-06"], "frame_duration_ms": 1000, "loop": false},
+    "laughing-hard": {"frames": ["dm-07"], "frame_duration_ms": 1000, "loop": false},
+    "angry": {"frames": ["dm-08"], "frame_duration_ms": 1000, "loop": false},
+    "cycle": {"frames": ["dm-01", "dm-02", "dm-03", "dm-04", "dm-05", "dm-06", "dm-07", "dm-08"], "frame_duration_ms": 100, "loop": true}
+  }
+}

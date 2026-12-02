@@ -1,0 +1,5 @@
+{
+  "overlay-ports": [
+    "external/duskui/external/duskgpu/vcpkg/ports"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "duskvtt",
+  "version-string": "0.1.0",
+  "builtin-baseline": "e0a6b8572cf0ac716fdc11466522cf744e97e0bd",
+  "dependencies": [
+    "enet",
+    {
+      "name": "ffmpeg",
+      "default-features": false,
+      "features": [
+        "avcodec",
+        "avformat",
+        "swresample",
+        "swscale"
+      ]
+    },
+    {
+      "name": "sdl3",
+      "features": [
+        "vulkan"
+      ]
+    },
+    {
+      "name": "sdl3",
+      "platform": "linux",
+      "features": [
+        "alsa",
+        "wayland-libdecor"
+      ]
+    },
+    {
+      "name": "sdl3-image",
+      "features": [
+        "jpeg",
+        "png",
+        "webp"
+      ]
+    },
+    "sdl3-ttf"
+  ],
+  "features": {
+    "tests": {
+      "description": "Build DuskVTT, DuskUI, and DuskGPU tests",
+      "dependencies": [
+        "gtest"
+      ]
+    }
+  }
+}

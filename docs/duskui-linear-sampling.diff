@@ -1,0 +1,118 @@
+--- a/include/duskui/ui.hpp
++++ b/include/duskui/ui.hpp
+@@ -229,7 +229,7 @@
+   ResourceId resource{};
+   StyleId style{};
+   ElementId placement{};
+-  SamplerMode sampler = SamplerMode::Nearest;
++  SamplerMode sampler = SamplerMode::Linear;
+ };
+ struct Button {
+   std::string text;
+@@ -328,7 +328,7 @@
+ struct Command {
+   CommandType type = CommandType::DrawRect;
+   FontAtlasId fontAtlas = INVALID_FONT_ATLAS;
+-  SamplerMode sampler = SamplerMode::Nearest;
++  SamplerMode sampler = SamplerMode::Linear;
+   // For DrawLine, rect.x/y is the start and rect.x+w/y+h is the end.
+   Rect rect{}, source{};
+   Color color = Color::white();
+--- a/docs/UI_API.md
++++ b/docs/UI_API.md
+@@ -55,10 +55,10 @@
+ 
+ `createResource(textureId, source)` remains available for a plain texture or source rectangle. Both resource kinds work with textured and nine-slice styles. A sprite-backed nine-slice uses the current frame as its source rectangle; grayscale rendering uses that frame through DuskGPU's `drawGrayscale`. Removing an image placement destroys the image component but leaves its resource available.
+ 
+-UI sprites, texture resources and nine-slice patches default to `SamplerMode::Nearest`
+-for crisp scaled artwork, including grayscale disabled states. Use
+-`ui.setImageSampler(image, SamplerMode::Linear)` for smooth image scaling, such as
+-PDF pages. This image-level setting also applies to styled images, including
++UI sprites, texture resources and nine-slice patches default to `SamplerMode::Linear`
++for smooth scaled artwork, including grayscale disabled states. Use
++`ui.setImageSampler(image, SamplerMode::Nearest)` to opt an image into crisp
++pixel-art scaling. This image-level setting also applies to styled images, including
+ nine-slice patches and filters; shared resources and other controls retain their
+ own sampling. It persists when `setResource` changes the texture. Invalid handles
+ or sampler modes return false. Changes invalidate drawing commands without
+@@ -77,7 +77,7 @@
+ The command's optional `hsv` field applies to background artwork, including all
+ nine-slice patches and the current animation frame. Captions and icons retain
+ their existing state behavior. Submission uses DuskGPU's existing `drawHSV`
+-overload with the command's sampler (nearest by default) and restores the host sampler afterward; no extra
++overload with the command's sampler (linear by default) and restores the host sampler afterward; no extra
+ texture, rasterization, or dependency API extension is needed.
+ Grayscale artwork temporarily selects the command's sampler and restores the prior mode;
+ text and application rendering continue to use that selected mode.
+--- a/tests/ui_tests.cpp
++++ b/tests/ui_tests.cpp
+@@ -74,22 +74,22 @@
+   assert(ui.addImage(parent, ui.createImage(animated), Layer::Inner, {0, 0, 8, 8}));
+   assert(ui.addImage(parent, ui.createImage(plain), Layer::Inner, {8, 0, 8, 8}));
+   const auto smooth = ui.createImage(plain);
+-  assert(ui.image(smooth)->sampler == SamplerMode::Nearest);
++  assert(ui.image(smooth)->sampler == SamplerMode::Linear);
+   assert(!ui.setImageSampler({}, SamplerMode::Linear));
+   assert(!ui.setImageSampler(smooth, static_cast<SamplerMode>(999)));
+   assert(ui.addImage(parent, smooth, Layer::Inner, {16, 0, 8, 8}));
+   ui.update();
+   ui.buildRenderCommands();
+   const auto layoutPasses = ui.layoutPasses();
+-  assert(ui.setImageSampler(smooth, SamplerMode::Linear));
++  assert(ui.setImageSampler(smooth, SamplerMode::Nearest));
+   ui.buildRenderCommands();
+   assert(ui.layoutPasses() == layoutPasses);
+-  bool linearCommand = false;
++  bool nearestCommand = false;
+   for (const auto &command : ui.commands())
+     if (command.type == CommandType::DrawSprite && command.rect.x == 16 &&
+         command.rect.y == 0)
+-      linearCommand = command.sampler == SamplerMode::Linear;
+-  assert(linearCommand);
++      nearestCommand = command.sampler == SamplerMode::Nearest;
++  assert(nearestCommand);
+   for (const auto &[resource, x] :
+        {std::pair{plain, 0.f}, std::pair{animated, 16.f}}) {
+     const auto button = ui.createButton("");
+@@ -102,8 +102,9 @@
+   nine.nineSlice = {plain, 1, 1, 0, 0, 4, 4, 0, 0};
+   const auto image = ui.createImage(plain);
+   assert(ui.setImageStyle(image, ui.createStyle(nine)));
++  assert(ui.setImageSampler(image, SamplerMode::Nearest));
+   assert(ui.addImage(parent, image, Layer::Inner, {32, 0, 8, 8}));
+-  // Filtered artwork must preserve alpha, nine-slice patches, and nearest
++  // Filtered artwork must preserve alpha, nine-slice patches, and linear
+   // sampling, then restore the host application's sampler selection.
+   const auto filterPath = base.string() + "-filter.bmp";
+   surface = SDL_CreateSurface(3, 3, SDL_PIXELFORMAT_RGBA32);
+@@ -217,21 +218,21 @@
+                         std::round(rgba[channel] * 255)) <= 2);
+       }
+     };
+-    expect(3, 3, Color(0, 0, 1)); // Animated sprite source rectangle.
+-    expect(11, 3, Color(1, 0, 0)); // Nearest sampling at the red/blue edge.
+-    expect(12, 3, Color(0, 0, 1));
+-    expect(19, 3, Color(.625f, 0, .375f)); // Image-specific linear interpolation.
+-    expect(20, 3, Color(.375f, 0, .625f));
+-    expect(7, 15, Color::white()); // Disabled texture icon, nearest grayscale.
++    expect(5, 3, Color(0, 0, 1)); // Animated sprite source rectangle.
++    expect(11, 3, Color(.625f, 0, .375f)); // Linear interpolation by default.
++    expect(12, 3, Color(.375f, 0, .625f));
++    expect(19, 3, Color(1, 0, 0)); // Explicit per-image nearest override.
++    expect(20, 3, Color(0, 0, 1));
++    expect(7, 15, Color(.625f, .625f, .625f)); // Disabled icon blends before grayscale.
+-    expect(23, 15, Color::white()); // Disabled animated sprite icon.
++    expect(23, 15, Color(.9375f, .9375f, .9375f)); // Disabled animated sprite icon.
+-    expect(35, 3, Color(1, 0, 0)); // Nine-slice borders retain nearest sampling.
++    expect(35, 3, Color(1, 0, 0)); // Nine-slice images honor the nearest override.
+     expect(36, 3, Color(0, 0, 1));
+     expect(0, 35, Color(.25f, 0, 0, .5f)); // Tint RGB and alpha blend together.
+     expect(7, 35, Color(0, 0, .5f, .5f));
+     expect(8, 35, Color(1, 0, 0)); // Untinted drawing remains unaffected.
+     expect(15, 35, Color(0, 0, 1));
+     expect(16, 35, Color(0, 0, 0, 0));
+-    expect(51, 3, Color(1, 0, 0)); // Current animated blue frame shifted by 120°.
++    expect(53, 3, Color(1, 0, 0)); // Current animated blue frame shifted by 120°.
+     const float alpha = 128.f / 255;
+     const std::array filteredColors{
+         Color(32.f / 255, 128.f / 255, 64.f / 255, alpha),

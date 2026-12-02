@@ -1,0 +1,16 @@
+{
+  "texture": {
+    "name": "duskvtt-window",
+    "file": "vtt-window.png"
+  },
+  "frames": {
+    "window": { "x": 0, "y": 0, "width": 1024, "height": 1024 }
+  },
+  "states": {
+    "idle": {
+      "frames": ["window"],
+      "frame_duration_ms": 1000,
+      "loop": true
+    }
+  }
+}

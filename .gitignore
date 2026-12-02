@@ -1,0 +1,10 @@
+external/
+build/
+art/
+/vtt.ini
+docs/patches/
+ExampleCampaign/
+ExampleCampaign-client/
+*.patch
+vcpkg_installed/
+CMakeUserPresets.json

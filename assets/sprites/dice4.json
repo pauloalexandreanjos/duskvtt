@@ -1,0 +1,66 @@
+{
+  "texture": {
+    "name": "duskvtt-dice4",
+    "file": "dicerolling4.png"
+  },
+  "frames": {
+    "roll_01": { "x": 0, "y": 0, "width": 192, "height": 204 },
+    "roll_02": { "x": 192, "y": 0, "width": 192, "height": 204 },
+    "roll_03": { "x": 384, "y": 0, "width": 192, "height": 204 },
+    "roll_04": { "x": 576, "y": 0, "width": 192, "height": 204 },
+    "roll_05": { "x": 768, "y": 0, "width": 192, "height": 204 },
+    "roll_06": { "x": 960, "y": 0, "width": 192, "height": 204 },
+    "roll_07": { "x": 1152, "y": 0, "width": 192, "height": 204 },
+    "roll_08": { "x": 1344, "y": 0, "width": 192, "height": 204 },
+    "roll_09": { "x": 0, "y": 204, "width": 192, "height": 205 },
+    "roll_10": { "x": 192, "y": 204, "width": 192, "height": 205 },
+    "roll_11": { "x": 384, "y": 204, "width": 192, "height": 205 },
+    "roll_12": { "x": 576, "y": 204, "width": 192, "height": 205 },
+    "roll_13": { "x": 768, "y": 204, "width": 192, "height": 205 },
+    "roll_14": { "x": 960, "y": 204, "width": 192, "height": 205 },
+    "roll_15": { "x": 1152, "y": 204, "width": 192, "height": 205 },
+    "roll_16": { "x": 1344, "y": 204, "width": 192, "height": 205 },
+    "roll_17": { "x": 0, "y": 409, "width": 192, "height": 205 },
+    "roll_18": { "x": 192, "y": 409, "width": 192, "height": 205 },
+    "roll_19": { "x": 384, "y": 409, "width": 192, "height": 205 },
+    "roll_20": { "x": 576, "y": 409, "width": 192, "height": 205 },
+    "roll_21": { "x": 768, "y": 409, "width": 192, "height": 205 },
+    "roll_22": { "x": 960, "y": 409, "width": 192, "height": 205 },
+    "roll_23": { "x": 1152, "y": 409, "width": 192, "height": 205 },
+    "roll_24": { "x": 1344, "y": 409, "width": 192, "height": 205 },
+    "roll_25": { "x": 0, "y": 614, "width": 192, "height": 205 },
+    "roll_26": { "x": 192, "y": 614, "width": 192, "height": 205 },
+    "roll_27": { "x": 384, "y": 614, "width": 192, "height": 205 },
+    "roll_28": { "x": 576, "y": 614, "width": 192, "height": 205 },
+    "roll_29": { "x": 768, "y": 614, "width": 192, "height": 205 },
+    "roll_30": { "x": 960, "y": 614, "width": 192, "height": 205 },
+    "roll_31": { "x": 1152, "y": 614, "width": 192, "height": 205 },
+    "roll_32": { "x": 1344, "y": 614, "width": 192, "height": 205 },
+    "roll_33": { "x": 0, "y": 819, "width": 192, "height": 205 },
+    "roll_34": { "x": 192, "y": 819, "width": 192, "height": 205 },
+    "roll_35": { "x": 384, "y": 819, "width": 192, "height": 205 },
+    "roll_36": { "x": 576, "y": 819, "width": 192, "height": 205 },
+    "roll_37": { "x": 768, "y": 819, "width": 192, "height": 205 },
+    "roll_38": { "x": 960, "y": 819, "width": 192, "height": 205 },
+    "roll_39": { "x": 1152, "y": 819, "width": 192, "height": 205 },
+    "roll_40": { "x": 1344, "y": 819, "width": 192, "height": 205 }
+  },
+  "states": {
+    "idle": {
+      "frames": ["roll_01"],
+      "frame_duration_ms": 50,
+      "loop": false
+    },
+    "roll": {
+      "frames": [
+        "roll_01", "roll_02", "roll_03", "roll_04", "roll_05", "roll_06", "roll_07", "roll_08",
+        "roll_09", "roll_10", "roll_11", "roll_12", "roll_13", "roll_14", "roll_15", "roll_16",
+        "roll_17", "roll_18", "roll_19", "roll_20", "roll_21", "roll_22", "roll_23", "roll_24",
+        "roll_25", "roll_26", "roll_27", "roll_28", "roll_29", "roll_30", "roll_31", "roll_32",
+        "roll_33", "roll_34", "roll_35", "roll_36", "roll_37", "roll_38", "roll_39", "roll_40"
+      ],
+      "frame_duration_ms": 50,
+      "loop": false
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "texture": { "name": "duskvtt-pdf-icon", "file": "pdf.svg" },
+  "frames": {
+    "file": { "x": 0, "y": 0, "width": 48, "height": 48 }
+  },
+  "states": {
+    "idle": { "frames": ["file"], "frame_duration_ms": 1000, "loop": true }
+  }
+}

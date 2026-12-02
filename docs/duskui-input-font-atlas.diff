@@ -1,0 +1,329 @@
+--- a/include/duskui/ui.hpp
++++ b/include/duskui/ui.hpp
+@@ -263,6 +263,7 @@
+   std::string text, composition, placeholder;
+   uint32_t actionId = 0;
+   FontId font = INVALID_FONT;
++  FontAtlasId fontAtlas = INVALID_FONT_ATLAS;
+   size_t cursor = 0, anchor = 0, maxBytes = 1024;
+   // Text offsets in target pixels, updated while rendering.
+   float scrollX = 0;
+@@ -455,6 +456,8 @@
+   bool setImageSampler(ImageId, SamplerMode);
+   bool setInputStyle(InputId, StyleId);
+   bool setInputFont(InputId, FontId);
++  // The renderer owns the atlas; INVALID_FONT_ATLAS restores the default.
++  bool setInputFontAtlas(InputId, FontAtlasId);
+   // Uniformly fit the full value into the field, including padding and caret.
+   bool setInputAutoFit(InputId, bool enabled);
+   bool setTextboxStyle(TextboxId, StyleId);
+@@ -622,6 +625,7 @@
+   struct TextHitCache {
+     ElementId element{};
+     FontId font = INVALID_FONT;
++    FontAtlasId fontAtlas = INVALID_FONT_ATLAS;
+     std::string text;
+     Rect elementRect{}, textRect{};
+     float scaleX = 1, scaleY = 1, scrollX = 0, scrollY = 0,
+--- a/src/ui.cpp
++++ b/src/ui.cpp
+@@ -344,7 +344,8 @@
+                                  return cache.element == id;
+                                });
+   if (it == textHitCaches_.end() || it->text != input->text ||
+-      it->font != input->font || it->autoFit != input->autoFit ||
++      it->font != input->font || it->fontAtlas != input->fontAtlas ||
++      it->autoFit != input->autoFit ||
+       it->elementRect.x != element->rect.x ||
+       it->elementRect.y != element->rect.y ||
+       it->elementRect.w != element->rect.w ||
+@@ -988,6 +989,17 @@
+     return false;
+   if (input->autoFit != enabled) {
+     input->autoFit = enabled;
++    input->scrollX = 0;
++    dirty_ |= Visual;
++  }
++  return true;
++}
++bool UIContext::setInputFontAtlas(InputId id, FontAtlasId atlas) {
++  auto *input = inputs_.tryGet(id);
++  if (!input || atlas < INVALID_FONT_ATLAS)
++    return false;
++  if (input->fontAtlas != atlas) {
++    input->fontAtlas = atlas;
+     input->scrollX = 0;
+     dirty_ |= Visual;
+   }
+@@ -2189,6 +2201,7 @@
+           else
+             t.input = {ref.index, ref.generation};
+           t.autoFit = p->autoFit && !t.multiline;
++          t.fontAtlas = t.multiline ? INVALID_FONT_ATLAS : p->fontAtlas;
+           if (t.autoFit) {
+             const float padding = std::min(r.w, r.h) * .1f;
+             t.rect = {r.x + padding, r.y + padding,
+@@ -2410,9 +2423,11 @@
+       it = std::prev(textHitCaches_.end());
+       it->element = input.placement;
+     }
+-    if (it->stops.empty() || it->text != input.text || it->font != input.font) {
++    if (it->stops.empty() || it->text != input.text || it->font != input.font ||
++        it->fontAtlas != command.fontAtlas) {
+       it->text = input.text;
+       it->font = input.font;
++      it->fontAtlas = command.fontAtlas;
+       it->stops.clear();
+       it->stops.push_back({0, 0, 0});
+       size_t row = 0, lineStart = 0;
+@@ -2426,8 +2441,10 @@
+           lineStart = next;
+           it->stops.push_back({next, row, 0});
+         } else {
+-          const float x = renderer.measureTextGlyphs(
+-              std::string_view(it->text).substr(lineStart, next - lineStart)).w;
++          const auto prefix = std::string_view(it->text).substr(lineStart, next - lineStart);
++          const float x = command.fontAtlas == INVALID_FONT_ATLAS
++              ? renderer.measureTextGlyphs(prefix).w
++              : renderer.measureTextGlyphsFromAtlas(command.fontAtlas, prefix).w;
+           it->stops.push_back({next, row, x});
+         }
+         at = next;
+@@ -2542,7 +2559,7 @@
+       Rect textClip = intersect(current, c.rect);
+       if (textClip.w <= 0 || textClip.h <= 0)
+         continue;
+-      if (c.fontAtlas != INVALID_FONT_ATLAS) {
++      if (c.fontAtlas != INVALID_FONT_ATLAS && !c.input.valid()) {
+         renderer.drawTextGlyphsFromAtlas(frame, target, c.fontAtlas, c.text,
+                                          float(std::lround(c.rect.x * scaleX)),
+                                          float(std::lround(c.rect.y * scaleY)),
+@@ -2632,8 +2649,13 @@
+         }
+         continue;
+       }
+-      const Size textSize = renderer.measureTextGlyphs(c.text);
+-      const float lineHeight = std::max(1.f, renderer.measureTextGlyphs("M").h);
++      const auto measure = [&](std::string_view text) {
++        return c.fontAtlas == INVALID_FONT_ATLAS
++            ? renderer.measureTextGlyphs(text)
++            : renderer.measureTextGlyphsFromAtlas(c.fontAtlas, text);
++      };
++      const Size textSize = measure(c.text);
++      const float lineHeight = std::max(1.f, measure("M").h);
+       Rect textBounds = scale(c.rect);
+       float glyphScale = 1, offsetY = 0;
+       if (c.autoFit) {
+@@ -2647,10 +2669,8 @@
+         textBounds.y += offsetY;
+       }
+       const auto prefixWidth = [&](size_t bytes) {
+-        return renderer
+-            .measureTextGlyphs(std::string_view(c.text).substr(
+-                0, std::min(bytes, c.text.size())))
+-            .w * glyphScale;
++        return measure(std::string_view(c.text).substr(
++                0, std::min(bytes, c.text.size()))).w * glyphScale;
+       };
+       float scrollX = 0;
+       if (auto *input = inputs_.tryGet(c.input)) {
+@@ -2686,10 +2706,13 @@
+       if (c.autoFit) {
+         ScopedSamplerMode sampler(renderer, SamplerMode::Linear);
+         target.scissor(scale(textClip));
+-        renderer.drawTextGlyphs(frame, target, c.text,
+-                                {textBounds.x, textBounds.y,
+-                                 textSize.w * glyphScale, textSize.h * glyphScale},
+-                                c.color);
++        const Rect destination{textBounds.x, textBounds.y,
++                               textSize.w * glyphScale, textSize.h * glyphScale};
++        if (c.fontAtlas == INVALID_FONT_ATLAS)
++          renderer.drawTextGlyphs(frame, target, c.text, destination, c.color);
++        else
++          renderer.drawTextGlyphsFromAtlas(frame, target, c.fontAtlas, c.text,
++                                           destination, c.color);
+         target.scissor(scale(current));
+       } else {
+         int textX = int(std::lround(textBounds.x - scrollX)),
+@@ -2698,8 +2721,12 @@
+           textX = int(std::lround(textBounds.x + (textBounds.w - textSize.w) * .5f));
+           textY = int(std::lround(textBounds.y + (textBounds.h - textSize.h) * .5f));
+         }
+-        renderer.drawTextGlyphs(frame, target, c.text, textX, textY,
+-                                scale(textClip), c.color);
++        if (c.fontAtlas == INVALID_FONT_ATLAS)
++          renderer.drawTextGlyphs(frame, target, c.text, textX, textY,
++                                  scale(textClip), c.color);
++        else
++          renderer.drawTextGlyphsFromAtlas(frame, target, c.fontAtlas, c.text,
++                                           float(textX), float(textY), scale(textClip), c.color);
+       }
+       if (c.editable) {
+         float x = c.rect.x * scaleX +
+--- a/tests/ui_tests.cpp
++++ b/tests/ui_tests.cpp
+@@ -1581,7 +1581,12 @@
+       "fitted-input", (root / "external/duskgpu/assets/AvQest.ttf").string(),
+       18);
+   assert(font != INVALID_FONT && texts.createAtlas(font));
+-  const auto referenceAtlas = texts.createAtlas("fitted-reference", font);
++  auto referenceAtlas = texts.createAtlas("fitted-reference", font);
++  const auto highFont = texts.loadFont("fitted-high",
++      (root / "external/duskgpu/assets/AvQest.ttf").string(), 128);
++  const auto highAtlas = texts.createAtlas("fitted-high", highFont);
++  assert(highAtlas != INVALID_FONT_ATLAS);
++  const auto defaultMetrics = renderer.measureTextGlyphs("Meahuned Dagon");
+   assert(referenceAtlas != INVALID_FONT_ATLAS);
+   UIContext ui;
+   ui.setViewport(256, 180);
+@@ -1592,8 +1597,9 @@
+   const auto fieldStyle = ui.createStyle(transparent);
+   std::vector<InputId> fields;
+   const Rect rectangles[] = {
+-      {10, 10, 18, 12}, {10, 40, 36, 24}, {10, 80, 18, 12}};
+-  for (size_t i = 0; i < 3; ++i) {
++      {10, 10, 18, 12}, {10, 40, 36, 24}, {10, 80, 18, 12},
++      {10, 110, 110, 60}};
++  for (size_t i = 0; i < 4; ++i) {
+     const auto field = ui.createInput();
+     assert(ui.setInputStyle(field, fieldStyle));
+     assert(!ui.input(field)->autoFit);
+@@ -1605,6 +1611,8 @@
+     fields.push_back(field);
+   }
+   assert(!ui.setInputAutoFit({}, true));
++  assert(!ui.setInputFontAtlas({}, highAtlas));
++  assert(!ui.setInputFontAtlas(fields[0], -2));
+   const auto format = gpu.getDevice().getSwapchainTextureFormat();
+   if (format != SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM &&
+       format != SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM)
+@@ -1612,9 +1620,21 @@
+   auto *device = gpu.getDevice().pointer();
+   // Compare the complete small value to an independently fitted named atlas,
+   // at native and double-density rendering. A fixed-size clipped glyph fails.
++  for (bool highResolution : {false, true}) {
++  if (highResolution) referenceAtlas = highAtlas;
++  for (const auto field : fields) {
++    assert(ui.setInputFontAtlas(field, highResolution ? highAtlas : INVALID_FONT_ATLAS));
++    assert(ui.input(field)->fontAtlas == (highResolution ? highAtlas : INVALID_FONT_ATLAS));
++  }
++  const auto measure = [&](std::string_view text) {
++    return renderer.measureTextGlyphsFromAtlas(referenceAtlas, text);
++  };
+   for (int density : {1, 2}) {
+     assert(ui.changeView(view));
+     ui.buildRenderCommands();
++    for (const auto &command : ui.commands())
++      if (command.type == CommandType::DrawText && command.input.valid())
++        assert(command.fontAtlas == (highResolution ? highAtlas : INVALID_FONT_ATLAS));
+     SDL_GPUTextureCreateInfo info{};
+     info.type = SDL_GPU_TEXTURETYPE_2D;
+     info.format = format;
+@@ -1626,7 +1646,7 @@
+     assert(output);
+     SDL_GPUTransferBufferCreateInfo transferInfo{};
+     transferInfo.usage = SDL_GPU_TRANSFERBUFFERUSAGE_DOWNLOAD;
+-    transferInfo.size = info.width * info.height * 4;
++    transferInfo.size = info.width * info.height * 8;
+     auto *download = SDL_CreateGPUTransferBuffer(device, &transferInfo);
+     assert(download);
+     auto *commands = SDL_AcquireGPUCommandBuffer(device);
+@@ -1638,22 +1658,29 @@
+     ui.submitRenderCommands(renderer, frame, target, renderer.textures());
+     assert(renderer.getSamplerMode() == SamplerMode::Nearest);
+     assert(renderer.changeSamplerMode(SamplerMode::Linear));
++    target.endPass();
++    // Render the reference at identical pixel coordinates in a second target.
++    // Translating highly downsampled glyphs changes interpolation rounding.
++    auto *referenceOutput = SDL_CreateGPUTexture(device, &info);
++    assert(referenceOutput);
++    Target referenceTarget(commands, referenceOutput, info.width, info.height);
++    referenceTarget.clear().color(Color::black()).beginPass();
+     for (size_t i = 0; i < fields.size(); ++i) {
+       const auto r = rectangles[i];
+       const float inset = std::min(r.w, r.h) * .1f;
+-      const auto size = renderer.measureTextGlyphs(ui.input(fields[i])->text);
++      const auto size = measure(ui.input(fields[i])->text);
+       const float w = (r.w - inset * 2) * density;
+       const float h = (r.h - inset * 2) * density;
+       const float factor =
+           std::min((w - std::min(1.f, w * .1f)) / size.w, h / size.h);
+       renderer.drawTextGlyphsFromAtlas(
+-          frame, target, referenceAtlas, ui.input(fields[i])->text,
+-          {(r.x + inset + 128) * density,
++          frame, referenceTarget, referenceAtlas, ui.input(fields[i])->text,
++          {(r.x + inset) * density,
+            (r.y + inset) * density + (h - size.h * factor) / 2, size.w * factor,
+            size.h * factor});
+       assert(ui.input(fields[i])->scrollX == 0);
+     }
+-    target.endPass();
++    referenceTarget.endPass();
+     auto *copy = SDL_BeginGPUCopyPass(commands);
+     assert(copy);
+     SDL_GPUTextureRegion region{};
+@@ -1663,6 +1690,9 @@
+     region.d = 1;
+     SDL_GPUTextureTransferInfo transfer{};
+     transfer.transfer_buffer = download;
++    SDL_DownloadFromGPUTexture(copy, &region, &transfer);
++    region.texture = referenceOutput;
++    transfer.offset = info.width * info.height * 4;
+     SDL_DownloadFromGPUTexture(copy, &region, &transfer);
+     SDL_EndGPUCopyPass(copy);
+     assert(frame.submit() && SDL_WaitForGPUIdle(device));
+@@ -1674,7 +1704,7 @@
+       for (int y = int(r.y * density); y < int((r.y + r.h) * density); ++y)
+         for (int x = int(r.x * density); x < int((r.x + r.w) * density); ++x) {
+           const size_t a = (y * info.width + x) * 4;
+-          const size_t b = (y * info.width + x + 128 * density) * 4;
++          const size_t b = a + info.width * info.height * 4;
+           for (size_t channel = 0; channel < 4; ++channel)
+             assert(std::abs(int(pixels[a + channel]) -
+                             int(pixels[b + channel])) <= 2);
+@@ -1685,14 +1715,15 @@
+     SDL_UnmapGPUTransferBuffer(device, download);
+     SDL_ReleaseGPUTransferBuffer(device, download);
+     SDL_ReleaseGPUTexture(device, output);
++    SDL_ReleaseGPUTexture(device, referenceOutput);
+     // Pointer positions use the scaled glyph advances, including after zoom.
+     const auto r = rectangles[0];
+     const float inset = r.h * .1f;
+-    const float factor = (r.h - 2 * inset) / renderer.measureTextGlyphs("10").h;
++    const float factor = (r.h - 2 * inset) / measure("10").h;
+     SDL_Event down{};
+     down.type = SDL_EVENT_MOUSE_BUTTON_DOWN;
+     down.button.button = SDL_BUTTON_LEFT;
+-    down.button.x = r.x + inset + renderer.measureTextGlyphs("1").w * factor;
++    down.button.x = r.x + inset + measure("1").w * factor;
+     down.button.y = r.y + r.h / 2;
+     assert(ui.processEvent(down));
+     assert(ui.input(fields[0])->cursor == 1 &&
+@@ -1701,6 +1732,9 @@
+     up.type = SDL_EVENT_MOUSE_BUTTON_UP;
+     assert(ui.processEvent(up));
+   }
++  }
++  assert(renderer.measureTextGlyphs("Meahuned Dagon").w == defaultMetrics.w);
++  for (const auto field : fields) assert(ui.setInputFontAtlas(field, INVALID_FONT_ATLAS));
+ }
+ static void comboIndicatorTests() {
+   UIContext ui;
+--- a/docs/UI_API.md
++++ b/docs/UI_API.md
+@@ -232,6 +232,15 @@
+ This requires DuskGPU's default-atlas `drawTextGlyphs(..., Rect destination, ...)`
+ overload; no additional atlas or text texture is allocated.
+ 
++Use `setInputFontAtlas(input, atlas)` to choose a renderer-owned named glyph atlas
++for a single-line input. Higher-resolution glyphs can be fitted down into a
++zoomable document field, preserving detail when it grows. Rendering, measurement,
++caret, selection and pointer hits all use the chosen atlas. Fitted inputs retain
++linear sampling. Pass `INVALID_FONT_ATLAS` to restore the default. The atlas must
++remain alive while referenced; invalid handles and atlas IDs below -1 are
++rejected. Atlas changes reset horizontal scrolling and invalidate cached text
++hits. Labels, textboxes and inputs without this setting retain their behavior.
++
+ 
+ Empty inputs and textboxes display their placeholder in light gray (`#CCCCCC`).
+ Entered text and active IME composition use the input style's text color.

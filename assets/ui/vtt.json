@@ -1,0 +1,562 @@
+{
+  "defaultFont": "quest",
+  "fonts": {
+    "quest-sheet": {
+      "fontsize": 128,
+      "generateGlyphs": false,
+      "path": "../AvQest.ttf"
+    },
+    "quest-chat": {
+      "fontsize": 14,
+      "generateGlyphs": false,
+      "path": "../AvQest.ttf"
+    },
+    "quest-small": {
+      "fontsize": 16,
+      "generateGlyphs": true,
+      "path": "../AvQest.ttf"
+    },
+    "quest": {
+      "fontsize": 18,
+      "generateGlyphs": false,
+      "path": "../AvQest.ttf"
+    },
+    "quest-large": {
+      "fontsize": 22,
+      "generateGlyphs": false,
+      "path": "../AvQest.ttf"
+    }
+  },
+  "sprites": {
+    "musical-note": {
+      "animation": "idle",
+      "definition": "assets/sprites/musical-note.json"
+    },
+    "noface": {
+      "animation": "idle",
+      "definition": "assets/sprites/noface.json"
+    },
+    "pdf-icon": {
+      "animation": "idle",
+      "definition": "assets/sprites/pdf.json"
+    },
+    "die-d4": {
+      "animation": "idle",
+      "definition": "assets/sprites/dice4.json"
+    },
+    "die-d6": {
+      "animation": "idle",
+      "definition": "assets/sprites/dice6.json"
+    },
+    "die-d8": {
+      "animation": "idle",
+      "definition": "assets/sprites/dice8.json"
+    },
+    "die-d10": {
+      "animation": "idle",
+      "definition": "assets/sprites/dice10.json"
+    },
+    "die-d12": {
+      "animation": "idle",
+      "definition": "assets/sprites/dice12.json"
+    },
+    "die-d20": {
+      "animation": "idle",
+      "definition": "assets/sprites/dice20.json"
+    },
+    "btn-default": {
+      "animation": "btn-default",
+      "definition": "assets/sprites/components.json"
+    },
+    "btn-default-clicked": {
+      "animation": "btn-default-clicked",
+      "definition": "assets/sprites/components.json"
+    },
+    "btn-default-hover": {
+      "animation": "btn-default-hover",
+      "definition": "assets/sprites/components.json"
+    },
+    "btn-alt": {
+      "animation": "btn-alt",
+      "definition": "assets/sprites/components.json"
+    },
+    "btn-alt-hover": {
+      "animation": "btn-alt-hover",
+      "definition": "assets/sprites/components.json"
+    },
+    "btn-alt-clicked": {
+      "animation": "btn-alt-clicked",
+      "definition": "assets/sprites/components.json"
+    },
+    "input": {
+      "animation": "input",
+      "definition": "assets/sprites/components.json"
+    },
+    "btn-simple": {
+      "animation": "btn-simple",
+      "definition": "assets/sprites/components.json"
+    },
+    "btn-simple-hover": {
+      "animation": "btn-simple-hover",
+      "definition": "assets/sprites/components.json"
+    },
+    "btn-simple-clicked": {
+      "animation": "btn-simple-clicked",
+      "definition": "assets/sprites/components.json"
+    },
+    "combo-arrow": {
+      "animation": "combo-arrow",
+      "definition": "assets/sprites/components.json"
+    },
+    "close": {
+      "animation": "close",
+      "definition": "assets/sprites/components.json"
+    },
+    "new": {
+      "animation": "new",
+      "definition": "assets/sprites/components.json"
+    },
+    "plus": {
+      "animation": "plus",
+      "definition": "assets/sprites/components.json"
+    },
+    "minus": {
+      "animation": "minus",
+      "definition": "assets/sprites/components.json"
+    },
+    "checkbox": {
+      "animation": "checkbox",
+      "definition": "assets/sprites/components.json"
+    },
+    "check-mark": {
+      "animation": "check-mark",
+      "definition": "assets/sprites/components.json"
+    },
+    "duskvtt-container": {
+      "animation": "idle",
+      "definition": "assets/sprites/container.json"
+    },
+    "duskvtt-window": {
+      "animation": "idle",
+      "definition": "assets/sprites/window.json"
+    },
+    "zoom-in": {
+      "animation": "idle",
+      "definition": "assets/sprites/zoom-in.json"
+    },
+    "zoom-out": {
+      "animation": "idle",
+      "definition": "assets/sprites/zoom-out.json"
+    },
+    "swap": {
+      "animation": "swap",
+      "definition": "assets/sprites/components.json"
+    },
+    "door-open": {
+      "animation": "door-open",
+      "definition": "assets/sprites/components.json"
+    },
+    "door-closed": {
+      "animation": "door-closed",
+      "definition": "assets/sprites/components.json"
+    },
+    "clipboard": {
+      "animation": "clipboard",
+      "definition": "assets/sprites/components.json"
+    },
+    "music-note": {
+      "animation": "music-note",
+      "definition": "assets/sprites/components.json"
+    },
+    "arrow-down-left": {
+      "animation": "arrow-down-left",
+      "definition": "assets/sprites/components.json"
+    },
+    "arrow-up-right": {
+      "animation": "arrow-up-right",
+      "definition": "assets/sprites/components.json"
+    },
+    "hammer": {
+      "animation": "hammer",
+      "definition": "assets/sprites/components.json"
+    },
+    "map": {
+      "animation": "map",
+      "definition": "assets/sprites/components.json"
+    },
+    "torch": {
+      "animation": "torch",
+      "definition": "assets/sprites/components.json"
+    },
+    "wizard": {
+      "animation": "wizard",
+      "definition": "assets/sprites/components.json"
+    },
+    "dice": {
+      "animation": "dice",
+      "definition": "assets/sprites/components.json"
+    },
+    "dice-cancel": {
+      "animation": "dice-cancel",
+      "definition": "assets/sprites/components.json"
+    },
+    "pause": {
+      "animation": "pause",
+      "definition": "assets/sprites/components.json"
+    },
+    "play": {
+      "animation": "play",
+      "definition": "assets/sprites/components.json"
+    },
+    "stop": {
+      "animation": "stop",
+      "definition": "assets/sprites/components.json"
+    },
+    "next": {
+      "animation": "next",
+      "definition": "assets/sprites/components.json"
+    },
+    "previous": {
+      "animation": "previous",
+      "definition": "assets/sprites/components.json"
+    },
+    "volume": {
+      "animation": "volume",
+      "definition": "assets/sprites/components.json"
+    },
+    "mute": {
+      "animation": "mute",
+      "definition": "assets/sprites/components.json"
+    },
+    "music-progress-track": {
+      "animation": "music-progress-track",
+      "definition": "assets/sprites/components.json"
+    },
+    "music-progress-background": {
+      "animation": "music-progress-background",
+      "definition": "assets/sprites/components.json"
+    },
+    "music-progress-fill": {
+      "animation": "music-progress-fill",
+      "definition": "assets/sprites/components.json"
+    }
+  },
+  "styles": {
+    "button": {
+      "zoom": {
+        "type": "solid",
+        "color": [0, 0, 0, 0.7]
+      },
+      "none": {
+        "type": "none"
+      },
+      "default": {
+        "dest": [
+          5,
+          10,
+          10,
+          5
+        ],
+        "font": "quest",
+        "slice": [
+          20,
+          36,
+          36,
+          20
+        ],
+        "sprite": "btn-default",
+        "states": {
+          "hover": { "type": "hsv", "hueShift": 15 },
+          "pressed": { "type": "hsv", "brightness": 1.5 },
+          "disabled": { "type": "hsv", "saturation": 0 }
+        },
+        "textColor": [
+          1,
+          1,
+          1,
+          0.9
+        ],
+        "type": "nine_slice"
+      },
+      "music-control": {
+        "type": "nine_slice",
+        "sprite": "btn-simple",
+        "slice": [20, 20, 20, 20],
+        "dest": [5, 5, 5, 5],
+        "font": "quest",
+        "states": {
+          "hover": { "type": "hsv", "hueShift": 15 },
+          "pressed": { "type": "hsv", "brightness": 1.5 },
+          "disabled": { "type": "hsv", "saturation": 0 }
+        }
+      },
+      "simple": {
+        "type": "nine_slice",
+        "sprite": "btn-simple",
+        "slice": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "dest": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "states": {
+          "hover": { "type": "hsv", "hueShift": 15 },
+          "pressed": { "type": "hsv", "brightness": 1.5 },
+          "disabled": { "type": "hsv", "saturation": 0 }
+        }
+      },
+      "alt": {
+        "type": "nine_slice",
+        "sprite": "btn-alt",
+        "slice": [
+          20,
+          40,
+          40,
+          20
+        ],
+        "dest": [
+          5,
+          9,
+          9,
+          5
+        ],
+        "states": {
+          "hover": "btn-alt-hover",
+          "pressed": "btn-alt-clicked"
+        }
+      },
+      "zoom-icon": {
+        "type": "none",
+        "iconColors": {
+          "hover": [
+            1,
+            0.78,
+            0.2,
+            1
+          ],
+          "pressed": [
+            0.5,
+            0.5,
+            0.5,
+            1
+          ]
+        }
+      }
+    },
+    "checkbox": {
+      "default": {
+        "type": "sprite",
+        "sprite": "checkbox",
+        "markSprite": "check-mark"
+      }
+    },
+    "combo": {
+      "default": {
+        "type": "nine_slice",
+        "sprite": "btn-default",
+        "slice": [
+          20,
+          36,
+          36,
+          20
+        ],
+        "dest": [
+          5,
+          10,
+          10,
+          5
+        ],
+        "font": "quest",
+        "textColor": [
+          1,
+          1,
+          1,
+          0.9
+        ],
+        "indicatorSprite": "combo-arrow"
+      }
+    },
+    "container": {
+      "players-online": {
+        "type": "solid",
+        "color": [
+          0,
+          0,
+          0,
+          0.3
+        ]
+      },
+      "basic-container": {
+        "dest": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "slice": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "sprite": "duskvtt-container",
+        "type": "nine_slice"
+      },
+      "chat-container": {
+        "type": "solid",
+        "color": [
+          0,
+          0,
+          0,
+          0.7
+        ]
+      }
+    },
+    "image": {
+      "framed": {
+        "type": "nine_slice",
+        "sprite": "duskvtt-container",
+        "slice": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "dest": [
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    "input": {
+      "default": {
+        "type": "nine_slice",
+        "sprite": "input",
+        "slice": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "dest": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "font": "quest-small",
+        "textColor": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "label": {
+      "default": {
+        "type": "none",
+        "font": "quest-small",
+        "textColor": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "title": {
+        "type": "none",
+        "font": "quest-large",
+        "textColor": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "error": {
+        "type": "none",
+        "font": "quest-small",
+        "textColor": [
+          1,
+          0.65,
+          0.45,
+          1
+        ]
+      },
+      "roll": {
+        "type": "none",
+        "font": "quest-small",
+        "textColor": [
+          1,
+          0.82,
+          0.35,
+          1
+        ]
+      },
+      "system": {
+        "type": "none",
+        "font": "quest-small",
+        "textColor": [
+          0.45,
+          0.8,
+          1,
+          1
+        ]
+      }
+    },
+    "scrollbar": {
+      "track": {
+        "type": "solid",
+        "color": [
+          0,
+          0,
+          0,
+          0.35
+        ]
+      },
+      "thumb": {
+        "type": "nine_slice",
+        "sprite": "btn-simple",
+        "slice": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "dest": [
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "window": {
+      "default-window": {
+        "dest": [
+          40,
+          40,
+          55,
+          40
+        ],
+        "slice": [
+          224,
+          224,
+          208,
+          208
+        ],
+        "sprite": "duskvtt-window",
+        "type": "nine_slice"
+      }
+    }
+  }
+}

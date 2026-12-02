@@ -1,0 +1,9 @@
+{
+  "texture": { "name": "duskvtt-musical-note", "file": "musical-note.svg" },
+  "frames": {
+    "icon": { "x": 0, "y": 0, "width": 16, "height": 16 }
+  },
+  "states": {
+    "idle": { "frames": ["icon"], "frame_duration_ms": 1000, "loop": true }
+  }
+}

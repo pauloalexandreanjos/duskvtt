@@ -1,0 +1,335 @@
+{
+  "texture": {
+    "name": "duskvtt-music-player",
+    "file": "musicplayer.png"
+  },
+  "frames": {
+    "play": {
+      "x": 20,
+      "y": 10,
+      "width": 244,
+      "height": 240
+    },
+    "play-hover": {
+      "x": 264,
+      "y": 10,
+      "width": 238,
+      "height": 240
+    },
+    "play-pressed": {
+      "x": 502,
+      "y": 10,
+      "width": 238,
+      "height": 240
+    },
+    "pause": {
+      "x": 790,
+      "y": 10,
+      "width": 244,
+      "height": 240
+    },
+    "pause-hover": {
+      "x": 1034,
+      "y": 10,
+      "width": 238,
+      "height": 240
+    },
+    "pause-pressed": {
+      "x": 1272,
+      "y": 10,
+      "width": 240,
+      "height": 240
+    },
+    "previous": {
+      "x": 20,
+      "y": 250,
+      "width": 216,
+      "height": 216
+    },
+    "previous-hover": {
+      "x": 236,
+      "y": 250,
+      "width": 198,
+      "height": 216
+    },
+    "previous-pressed": {
+      "x": 434,
+      "y": 250,
+      "width": 200,
+      "height": 216
+    },
+    "next": {
+      "x": 654,
+      "y": 250,
+      "width": 210,
+      "height": 216
+    },
+    "next-hover": {
+      "x": 864,
+      "y": 250,
+      "width": 200,
+      "height": 216
+    },
+    "next-pressed": {
+      "x": 1064,
+      "y": 250,
+      "width": 202,
+      "height": 216
+    },
+    "stop": {
+      "x": 1280,
+      "y": 266,
+      "width": 166,
+      "height": 178
+    },
+    "stop-hover": {
+      "x": 1446,
+      "y": 266,
+      "width": 154,
+      "height": 178
+    },
+    "stop-pressed": {
+      "x": 1600,
+      "y": 266,
+      "width": 154,
+      "height": 178
+    },
+    "progress-empty": {
+      "x": 24,
+      "y": 480,
+      "width": 1098,
+      "height": 78
+    },
+    "progress-quarter": {
+      "x": 24,
+      "y": 576,
+      "width": 1098,
+      "height": 78
+    },
+    "progress-half": {
+      "x": 24,
+      "y": 672,
+      "width": 1098,
+      "height": 78
+    },
+    "progress-full": {
+      "x": 24,
+      "y": 771,
+      "width": 1098,
+      "height": 84
+    },
+    "volume-track": {
+      "x": 1184,
+      "y": 470,
+      "width": 540,
+      "height": 58
+    },
+    "volume-track-hover": {
+      "x": 1184,
+      "y": 535,
+      "width": 540,
+      "height": 64
+    },
+    "volume-track-pressed": {
+      "x": 1184,
+      "y": 609,
+      "width": 540,
+      "height": 57
+    },
+    "muted": {
+      "x": 1168,
+      "y": 680,
+      "width": 184,
+      "height": 188
+    },
+    "volume-low": {
+      "x": 1358,
+      "y": 680,
+      "width": 184,
+      "height": 188
+    },
+    "volume-high": {
+      "x": 1554,
+      "y": 680,
+      "width": 184,
+      "height": 188
+    }
+  },
+  "states": {
+    "play": {
+      "frames": [
+        "play"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "play-hover": {
+      "frames": [
+        "play-hover"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "play-pressed": {
+      "frames": [
+        "play-pressed"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "pause": {
+      "frames": [
+        "pause"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "pause-hover": {
+      "frames": [
+        "pause-hover"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "pause-pressed": {
+      "frames": [
+        "pause-pressed"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "previous": {
+      "frames": [
+        "previous"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "previous-hover": {
+      "frames": [
+        "previous-hover"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "previous-pressed": {
+      "frames": [
+        "previous-pressed"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "next": {
+      "frames": [
+        "next"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "next-hover": {
+      "frames": [
+        "next-hover"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "next-pressed": {
+      "frames": [
+        "next-pressed"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "stop": {
+      "frames": [
+        "stop"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "stop-hover": {
+      "frames": [
+        "stop-hover"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "stop-pressed": {
+      "frames": [
+        "stop-pressed"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "progress-empty": {
+      "frames": [
+        "progress-empty"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "progress-quarter": {
+      "frames": [
+        "progress-quarter"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "progress-half": {
+      "frames": [
+        "progress-half"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "progress-full": {
+      "frames": [
+        "progress-full"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "volume-track": {
+      "frames": [
+        "volume-track"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "volume-track-hover": {
+      "frames": [
+        "volume-track-hover"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "volume-track-pressed": {
+      "frames": [
+        "volume-track-pressed"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "muted": {
+      "frames": [
+        "muted"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "volume-low": {
+      "frames": [
+        "volume-low"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    },
+    "volume-high": {
+      "frames": [
+        "volume-high"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": false
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "texture": {
+    "name": "duskvtt-zoom-in",
+    "file": "zoom-in.svg"
+  },
+  "frames": {
+    "icon": {
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 24
+    }
+  },
+  "states": {
+    "idle": {
+      "frames": [
+        "icon"
+      ],
+      "frame_duration_ms": 1000,
+      "loop": true
+    }
+  }
+}

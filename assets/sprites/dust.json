@@ -1,0 +1,49 @@
+{
+  "texture": { "name": "duskvtt-dust", "file": "dust.png" },
+  "frames": {
+    "dust_01": {"x": 2, "y": 2, "width": 218, "height": 218},
+    "dust_02": {"x": 223, "y": 2, "width": 218, "height": 218},
+    "dust_03": {"x": 445, "y": 2, "width": 218, "height": 218},
+    "dust_04": {"x": 667, "y": 2, "width": 218, "height": 218},
+    "dust_05": {"x": 889, "y": 2, "width": 218, "height": 218},
+    "dust_06": {"x": 1110, "y": 2, "width": 218, "height": 218},
+    "dust_07": {"x": 1332, "y": 2, "width": 218, "height": 218},
+    "dust_08": {"x": 1554, "y": 2, "width": 218, "height": 218},
+    "dust_09": {"x": 2, "y": 223, "width": 218, "height": 218},
+    "dust_10": {"x": 223, "y": 223, "width": 218, "height": 218},
+    "dust_11": {"x": 445, "y": 223, "width": 218, "height": 218},
+    "dust_12": {"x": 667, "y": 223, "width": 218, "height": 218},
+    "dust_13": {"x": 889, "y": 223, "width": 218, "height": 218},
+    "dust_14": {"x": 1110, "y": 223, "width": 218, "height": 218},
+    "dust_15": {"x": 1332, "y": 223, "width": 218, "height": 218},
+    "dust_16": {"x": 1554, "y": 223, "width": 218, "height": 218},
+    "dust_17": {"x": 2, "y": 445, "width": 218, "height": 218},
+    "dust_18": {"x": 223, "y": 445, "width": 218, "height": 218},
+    "dust_19": {"x": 445, "y": 445, "width": 218, "height": 218},
+    "dust_20": {"x": 667, "y": 445, "width": 218, "height": 218},
+    "dust_21": {"x": 889, "y": 445, "width": 218, "height": 218},
+    "dust_22": {"x": 1110, "y": 445, "width": 218, "height": 218},
+    "dust_23": {"x": 1332, "y": 445, "width": 218, "height": 218},
+    "dust_24": {"x": 1554, "y": 445, "width": 218, "height": 218},
+    "dust_25": {"x": 2, "y": 667, "width": 218, "height": 218},
+    "dust_26": {"x": 223, "y": 667, "width": 218, "height": 218},
+    "dust_27": {"x": 445, "y": 667, "width": 218, "height": 218},
+    "dust_28": {"x": 667, "y": 667, "width": 218, "height": 218},
+    "dust_29": {"x": 889, "y": 667, "width": 218, "height": 218},
+    "dust_30": {"x": 1110, "y": 667, "width": 218, "height": 218},
+    "dust_31": {"x": 1332, "y": 667, "width": 218, "height": 218},
+    "dust_32": {"x": 1554, "y": 667, "width": 218, "height": 218}
+  },
+  "states": {
+    "drop": {
+      "frames": [
+        "dust_01", "dust_02", "dust_03", "dust_04", "dust_05", "dust_06", "dust_07", "dust_08",
+        "dust_09", "dust_10", "dust_11", "dust_12", "dust_13", "dust_14", "dust_15", "dust_16",
+        "dust_17", "dust_18", "dust_19", "dust_20", "dust_21", "dust_22", "dust_23", "dust_24",
+        "dust_25", "dust_26", "dust_27", "dust_28", "dust_29", "dust_30", "dust_31", "dust_32"
+      ],
+      "frame_duration_ms": 30,
+      "loop": false
+    }
+  }
+}
