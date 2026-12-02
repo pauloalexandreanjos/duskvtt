@@ -9,7 +9,7 @@ DuskVTT is a C++20 virtual tabletop built on DuskUI, DuskGPU, and SDL3.
   `VCPKG_ROOT` set to its path.
 - DuskUI in `external/duskui`, with DuskGPU in
   `external/duskui/external/duskgpu`.
-- `glslc` on `PATH` to compile the lighting shaders.
+- `glslc` on `PATH` to compile the shaders during the build.
 - Poppler's `pdfinfo` and `pdftoppm` tools on `PATH` for PDF inspection and
   rendering (`poppler-utils` on Debian/Ubuntu).
 - A working SDL3 GPU backend to run the application.
@@ -55,10 +55,36 @@ caches. Disable tests and GoogleTest with
 `cmake --preset vcpkg -DBUILD_TESTING=OFF`.
 
 Poppler and `glslc` remain native tools, located by CMake during configuration.
+On Windows, use [Poppler for Windows](https://github.com/oschwartz10612/poppler-windows/releases)
+and set `POPPLER_ROOT` to the extracted `poppler-<version>` directory or add
+its `Library/bin` directory to `PATH`. Xpdf's `pdftoppm` lacks the PNG and
+scaling options DuskVTT uses.
 For tools outside `PATH`, pass `-DPDFINFO_EXECUTABLE=/path/to/pdfinfo`,
 `-DPDFTOPPM_EXECUTABLE=/path/to/pdftoppm`, or
-`-DGLSLC_EXECUTABLE=/path/to/glslc`. Keep the Poppler executables available at
-their configured paths when running the application.
+`-DGLSLC_EXECUTABLE=/path/to/glslc`.
+
+### Share a Windows build
+
+Install the Release build to an empty staging folder. Use your actual build
+directory in the command below (`build` for an existing Visual Studio build).
+
+```powershell
+cmake --install build/vcpkg-release --config Release --prefix build/DuskVTT
+```
+
+Zip the installed folder and share the whole ZIP. DuskVTT loads `assets/`
+and the precompiled `shaders/` next to `duskvtt.exe`. Keep the supplied DLLs
+and shader directories alongside the executable after extracting.
+
+On Windows, DuskVTT checks for Poppler when it starts. If the tools are
+missing, it downloads Poppler for Windows x64 in the background and installs
+it in the `poppler` folder beside `duskvtt.exe`. An existing Poppler installation
+on `PATH` works offline. If the download fails, opening a PDF retries it.
+
+The `pdf-dependencies.conf` file beside the executable contains the archive's
+HTTPS `url` and lowercase `sha256` checksum. Update both values together when
+changing the source. The ZIP must contain `Library/bin/pdfinfo.exe` and
+`Library/bin/pdftoppm.exe`, with their DLLs.
 
 ## Tests
 

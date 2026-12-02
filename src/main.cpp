@@ -11,6 +11,7 @@
 #include "lighting_renderer.hpp"
 #include "music_player.hpp"
 #include "pdf_library.hpp"
+#include "pdf_document.hpp"
 #include "roll_animation.hpp"
 #include "roll_requests.hpp"
 #include "scene_editor.hpp"
@@ -27,11 +28,18 @@
 #include <memory>
 #include <numbers>
 #include <random>
+#include <string_view>
+#include <thread>
 #include <vector>
 
 namespace {
 using namespace dusk;
 using namespace dusk::ui;
+
+std::string utf8Path(const std::filesystem::path &path) {
+  const auto text = path.u8string();
+  return {text.begin(), text.end()};
+}
 
 struct NetworkRuntime {
   bool ready = enet_initialize() == 0;
@@ -96,35 +104,47 @@ struct App {
   bool dragging = false;
   bool quitRequested = false;
   uint64_t revision = UINT64_MAX;
+  std::jthread pdfSetup;
 
   SDL_Window *window() {
     return gpu.getDevice().getWindow(gpu.windowId()).pointer();
   }
+  std::string assetPath(const std::filesystem::path &file) const {
+    return utf8Path(applicationDirectory / "assets" / file);
+  }
   bool init() {
-    if (!network.ready || !gpu.init(1280, 800, APP_SHADER_PATH))
+    const auto *base = SDL_GetBasePath();
+    if (!base) {
+      SDL_Log("Could not locate the DuskVTT executable folder: %s", SDL_GetError());
+      return false;
+    }
+    const std::string_view location = base;
+    applicationDirectory = std::filesystem::path(
+        std::u8string(location.begin(), location.end()));
+    const auto assets = applicationDirectory / "assets";
+    const auto shaders = applicationDirectory / "shaders";
+    if (!network.ready || !gpu.init(1280, 800, shaders))
       return false;
     auto &renderer = gpu.renderer();
     renderer.changeWindowTitle("DuskVTT");
     SDL_SetWindowResizable(window(), true);
     SDL_SetWindowMinimumSize(window(), 900, 600);
     auto &textures = renderer.textures();
-    textures.load("background", APP_BACKGROUND_PATH);
-    // Preload theme sheets by absolute path so launch-directory campaign
-    // storage does not depend on relative asset lookup inside SpriteManager.
-    textures.load("duskvtt-container",
-                  APP_SOURCE_PATH "/assets/vtt-container.png");
-    textures.load("duskvtt-window", APP_SOURCE_PATH "/assets/vtt-window.png");
-    textures.load("duskui-components",
-                  APP_SOURCE_PATH "/assets/vtt-components.png");
-    textures.load("duskvtt-pdf-icon", APP_SOURCE_PATH "/assets/pdf.svg");
-    textures.load("duskvtt-zoom-in", APP_SOURCE_PATH "/assets/zoom-in.svg");
-    textures.load("duskvtt-zoom-out", APP_SOURCE_PATH "/assets/zoom-out.svg");
-    textures.load("duskvtt-dust", APP_SOURCE_PATH "/assets/dust.png");
-    textures.load("duskvtt-dm", APP_SOURCE_PATH "/assets/dm.png");
-    textures.load("duskvtt-noface", APP_SOURCE_PATH "/assets/noface.png");
-    textures.load("duskvtt-musical-note", APP_SOURCE_PATH "/assets/musical-note.svg");
+    textures.load("background", assetPath("background.jpg"));
+    // Resolve textures here so sprite loading works from any working directory.
+    textures.load("duskvtt-container", assetPath("vtt-container.png"));
+    textures.load("duskvtt-window", assetPath("vtt-window.png"));
+    textures.load("duskui-components", assetPath("vtt-components.png"));
+    textures.load("duskvtt-pdf-icon", assetPath("pdf.svg"));
+    textures.load("duskvtt-zoom-in", assetPath("zoom-in.svg"));
+    textures.load("duskvtt-zoom-out", assetPath("zoom-out.svg"));
+    textures.load("duskvtt-dust", assetPath("dust.png"));
+    textures.load("duskvtt-dm", assetPath("dm.png"));
+    textures.load("duskvtt-noface", assetPath("noface.png"));
+    textures.load("duskvtt-musical-note", assetPath("musical-note.svg"));
+    const auto sprites = assets / "sprites";
     const auto dmSprite = renderer.sprites().load(
-        "dm", APP_SOURCE_PATH "/assets/sprites/dm.json", textures);
+        "dm", (sprites / "dm.json").string(), textures);
     if (dmSprite == INVALID_SPRITE_ID) {
       SDL_Log("Could not load DM sprites.");
       return false;
@@ -132,38 +152,32 @@ struct App {
     std::array<SpriteId, vtt::TokenSpriteSheets.size()> tokenSprites;
     for (size_t i = 0; i < tokenSprites.size(); ++i) {
       const auto name = std::string(vtt::TokenSpriteSheets[i]);
-      textures.load("duskvtt-" + name,
-                    std::string(APP_SOURCE_PATH) + "/assets/" + name + ".png");
+      textures.load("duskvtt-" + name, assetPath(name + ".png"));
       tokenSprites[i] = renderer.sprites().load(
-          name,
-          std::string(APP_SOURCE_PATH) + "/assets/sprites/" + name + ".json",
-          textures);
+          name, (sprites / (name + ".json")).string(), textures);
       if (tokenSprites[i] == INVALID_SPRITE_ID) {
         SDL_Log("Could not load %s sprites.", name.c_str());
         return false;
       }
     }
-    textures.load("duskvtt-items", APP_SOURCE_PATH "/assets/items.png");
+    textures.load("duskvtt-items", assetPath("items.png"));
     const auto itemSprites = renderer.sprites().load(
-        "items", APP_SOURCE_PATH "/assets/sprites/items.json", textures);
+        "items", (sprites / "items.json").string(), textures);
     if (itemSprites == INVALID_SPRITE_ID)
       return false;
     const auto dustSprite = renderer.sprites().load(
-        "dust", APP_SOURCE_PATH "/assets/sprites/dust.json", textures);
+        "dust", (sprites / "dust.json").string(), textures);
     if (dustSprite == INVALID_SPRITE_ID) {
       SDL_Log("Could not load token dust animation.");
       return false;
     }
     for (size_t i = 0; i < vtt::AnimatedDiceSides.size(); ++i) {
       const auto sides = std::to_string(vtt::AnimatedDiceSides[i]);
-      textures.load("duskvtt-dice" + sides, std::string(APP_SOURCE_PATH) +
-                                                "/assets/dicerolling" + sides +
-                                                ".png");
-      const auto id =
-          renderer.sprites().load("dice" + sides,
-                                  std::string(APP_SOURCE_PATH) +
-                                      "/assets/sprites/dice" + sides + ".json",
-                                  textures);
+      textures.load("duskvtt-dice" + sides,
+                    assetPath("dicerolling" + sides + ".png"));
+      const auto id = renderer.sprites().load(
+          "dice" + sides, (sprites / ("dice" + sides + ".json")).string(),
+          textures);
       if (id == INVALID_SPRITE_ID ||
           !renderer.sprites().access(id).animation("roll")) {
         SDL_Log("Could not load D%s roll sprite.", sides.c_str());
@@ -177,9 +191,9 @@ struct App {
       SDL_Log("Could not load background or dice sprite assets.");
       return false;
     }
-    auto loaded =
-        loadUIJson(ui, APP_UI_PATH,
-                   {.renderer = &renderer, .spriteDirectory = APP_SOURCE_PATH});
+    auto loaded = loadUIJson(ui, assets / "ui" / "vtt.json",
+                            {.renderer = &renderer,
+                             .spriteDirectory = applicationDirectory});
     if (!loaded) {
       SDL_Log("Could not load UI: %s", loaded.error.c_str());
       return false;
@@ -198,7 +212,7 @@ struct App {
       return false;
     }
     const auto resultFont = renderer.texts().loadFont(
-        "dice-results", APP_SOURCE_PATH "/assets/AvQest.ttf", 96);
+        "dice-results", assetPath("AvQest.ttf"), 96);
     diceResultAtlas = renderer.texts().createAtlas("dice-results", resultFont);
     if (diceResultAtlas == INVALID_FONT_ATLAS) {
       SDL_Log("Could not create dice result atlas: %s", SDL_GetError());
@@ -226,24 +240,20 @@ struct App {
     if (!characterSheet.build(loaded.document)) return false;
     if (!rollRequests.build(loaded.document)) return false;
     if (!sceneEditor.build(loaded.document) ||
-        !lightingRenderer.init(gpu, APP_LIGHT_SHADER_PATH)) return false;
+        !lightingRenderer.init(gpu, shaders)) return false;
     int w, h;
     SDL_GetWindowSize(window(), &w, &h);
     resize(float(w), float(h));
     refresh();
-    rollSoundReady = rollSound.load(APP_SOURCE_PATH "/assets/diceroll.wav");
+    rollSoundReady = rollSound.load(assetPath("diceroll.wav").c_str());
     if (!rollSoundReady)
       SDL_Log("Could not initialize dice audio: %s", SDL_GetError());
-    pressSoundReady = pressSound.load(APP_SOURCE_PATH "/assets/press.wav");
+    pressSoundReady = pressSound.load(assetPath("press.wav").c_str());
     if (!pressSoundReady)
       SDL_Log("Could not initialize button audio: %s", SDL_GetError());
-    if (!tokenTabletop.loadMoveSound(APP_SOURCE_PATH "/assets/move.wav"))
+    if (!tokenTabletop.loadMoveSound(assetPath("move.wav").c_str()))
       SDL_Log("Could not initialize token movement audio: %s", SDL_GetError());
     lastAnimationTick = SDL_GetTicks();
-    const auto *base = SDL_GetBasePath();
-    const std::string location = base ? base : "";
-    applicationDirectory = std::filesystem::path(
-        std::u8string(location.begin(), location.end()));
     const auto launch = app_config::recordLaunch(applicationDirectory);
     if (!launch.error.empty())
       SDL_Log("%s", launch.error.c_str());
@@ -259,13 +269,21 @@ struct App {
     musicPlayer.setShowNowPlaying(settings.showNowPlaying);
     if (launch.showWelcome)
       playWelcomeVideo();
+#ifdef _WIN32
+    pdfSetup = std::jthread([](std::stop_token stop) {
+      const auto error = vtt::preparePdfTools(stop);
+      if (!error.empty() && !stop.stop_requested())
+        SDL_Log("%s", error.c_str());
+    });
+#endif
     return true;
   }
   void playWelcomeVideo() {
     if (!welcomeVideo) {
       welcomeVideo = std::make_unique<VideoPlayer>(gpu.getDevice());
-      if (!welcomeVideo->open(APP_WELCOME_VIDEO_PATH)) {
-        SDL_Log("Could not load welcome video: %s", APP_WELCOME_VIDEO_PATH);
+      const auto path = assetPath("welcome.mp4");
+      if (!welcomeVideo->open(path)) {
+        SDL_Log("Could not load welcome video: %s", path.c_str());
         welcomeVideo.reset();
         return;
       }

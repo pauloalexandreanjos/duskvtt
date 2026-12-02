@@ -27,13 +27,27 @@ if(_duskui_definitions)
 endif()
 
 find_package(unofficial-enet CONFIG REQUIRED)
+if(WIN32)
+    # ENet's Windows headers include Winsock, which exposes the min/max macros.
+    target_compile_definitions(unofficial::enet::enet INTERFACE NOMINMAX)
+    target_link_libraries(unofficial::enet::enet INTERFACE ws2_32 winmm)
+endif()
 find_package(Threads REQUIRED)
 find_package(SDL3 CONFIG REQUIRED)
 find_package(FFMPEG REQUIRED)
-find_program(PDFINFO_EXECUTABLE NAMES pdfinfo REQUIRED)
-find_program(PDFTOPPM_EXECUTABLE NAMES pdftoppm REQUIRED)
+find_program(PDFINFO_EXECUTABLE NAMES pdfinfo
+    HINTS ENV POPPLER_ROOT PATH_SUFFIXES bin Library/bin)
+find_program(PDFTOPPM_EXECUTABLE NAMES pdftoppm
+    HINTS ENV POPPLER_ROOT PATH_SUFFIXES bin Library/bin)
+if(NOT PDFINFO_EXECUTABLE OR NOT PDFTOPPM_EXECUTABLE)
+    message(FATAL_ERROR
+        "DuskVTT requires Poppler's pdfinfo and pdftoppm. Add Poppler's bin "
+        "directory to PATH, set POPPLER_ROOT to the installation directory, "
+        "or set PDFINFO_EXECUTABLE and PDFTOPPM_EXECUTABLE explicitly.")
+endif()
 find_program(GLSLC_EXECUTABLE NAMES glslc REQUIRED)
-set(VTT_LIGHT_SHADER_DIR "${CMAKE_CURRENT_BINARY_DIR}/shaders")
+set(VTT_LIGHT_SHADER_DIR "${CMAKE_CURRENT_BINARY_DIR}/compiled-shaders")
+set(VTT_RENDERER_SHADER_FILES)
 foreach(stage vert frag)
     add_custom_command(
         OUTPUT "${VTT_LIGHT_SHADER_DIR}/light-mask.${stage}.spv"
@@ -42,6 +56,19 @@ foreach(stage vert frag)
             -o "${VTT_LIGHT_SHADER_DIR}/light-mask.${stage}.spv"
         DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/light-mask.${stage}"
         VERBATIM)
+    file(GLOB stage_sources CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/external/duskui/external/duskgpu/shaders/${stage}/src/*.${stage}")
+    foreach(shader IN LISTS stage_sources)
+        get_filename_component(shader_name "${shader}" NAME)
+        set(output "${VTT_LIGHT_SHADER_DIR}/${stage}/${shader_name}.spv")
+        add_custom_command(
+            OUTPUT "${output}"
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${VTT_LIGHT_SHADER_DIR}/${stage}"
+            COMMAND "${GLSLC_EXECUTABLE}" "${shader}" -o "${output}"
+            DEPENDS "${shader}"
+            VERBATIM)
+        list(APPEND VTT_RENDERER_SHADER_FILES "${output}")
+    endforeach()
 endforeach()
 add_custom_target(vtt_light_shaders DEPENDS
     "${VTT_LIGHT_SHADER_DIR}/light-mask.vert.spv"
@@ -50,6 +77,9 @@ add_custom_target(vtt_light_shaders DEPENDS
 add_library(vtt_pdf STATIC src/pdf_document.cpp)
 target_include_directories(vtt_pdf PUBLIC src)
 target_link_libraries(vtt_pdf PUBLIC SDL3::SDL3)
+if(WIN32)
+    target_link_libraries(vtt_pdf PRIVATE bcrypt)
+endif()
 target_compile_definitions(vtt_pdf PRIVATE
     PDFINFO_EXECUTABLE="${PDFINFO_EXECUTABLE}"
     PDFTOPPM_EXECUTABLE="${PDFTOPPM_EXECUTABLE}")
@@ -69,17 +99,44 @@ target_link_libraries(vtt_core PUBLIC unofficial::enet::enet Threads::Threads
     PRIVATE SDL3::SDL3 ${FFMPEG_LIBRARIES})
 
 add_executable(duskvtt src/main.cpp src/app_ui.cpp src/scene_editor.cpp src/pdf_library.cpp src/character_sheet_builder.cpp src/character_sheet_view.cpp src/item_tabletop.cpp src/token_tabletop.cpp src/entity_ui.cpp src/music_player.cpp src/roll_requests.cpp src/board_measurements.cpp src/board_lighting.cpp src/lighting_renderer.cpp)
-add_dependencies(duskvtt vtt_light_shaders)
 target_link_libraries(duskvtt PRIVATE DuskUI::UI DuskGPU::DuskGPU vtt_core vtt_pdf)
+if(MSVC)
+    # Session objects contain fixed-capacity event queues.
+    target_link_options(duskvtt PRIVATE /STACK:8388608)
+endif()
 
-target_compile_definitions(duskvtt PRIVATE
-    APP_BACKGROUND_PATH="${CMAKE_CURRENT_SOURCE_DIR}/assets/background.jpg"
-    APP_WELCOME_VIDEO_PATH="${CMAKE_CURRENT_SOURCE_DIR}/assets/welcome.mp4"
-    APP_UI_PATH="${CMAKE_CURRENT_SOURCE_DIR}/assets/ui/vtt.json"
-    APP_SOURCE_PATH="${CMAKE_CURRENT_SOURCE_DIR}"
-    APP_SHADER_PATH="${CMAKE_CURRENT_SOURCE_DIR}/external/duskui/external/duskgpu/shaders"
-    APP_LIGHT_SHADER_PATH="${VTT_LIGHT_SHADER_DIR}"
-)
+set(asset_dir "${CMAKE_CURRENT_SOURCE_DIR}/assets")
+file(GLOB runtime_assets CONFIGURE_DEPENDS
+    "${asset_dir}/*.jpg" "${asset_dir}/*.png" "${asset_dir}/*.svg"
+    "${asset_dir}/*.ttf" "${asset_dir}/*.mp4" "${asset_dir}/*.wav")
+set(runtime_dir "$<TARGET_FILE_DIR:duskvtt>")
+# DuskGPU checks for both src directories. With shaders already compiled,
+# empty src directories let it start without invoking glslc on the client.
+add_custom_target(duskvtt_resources
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${runtime_dir}/assets"
+        "${runtime_dir}/shaders/frag/src" "${runtime_dir}/shaders/vert/src"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${runtime_assets} "${runtime_dir}/assets"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${asset_dir}/sprites" "${runtime_dir}/assets/sprites"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${asset_dir}/ui" "${runtime_dir}/assets/ui"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${VTT_LIGHT_SHADER_DIR}" "${runtime_dir}/shaders"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/pdf-dependencies.conf" "${runtime_dir}/pdf-dependencies.conf"
+    DEPENDS ${VTT_RENDERER_SHADER_FILES}
+    VERBATIM)
+add_dependencies(duskvtt_resources vtt_light_shaders)
+add_dependencies(duskvtt duskvtt_resources)
+
+if(WIN32)
+    install(TARGETS duskvtt
+        RUNTIME_DEPENDENCIES
+            PRE_EXCLUDE_REGEXES "^[Aa][Pp][Ii]-[Mm][Ss]-" "^[Ee][Xx][Tt]-[Mm][Ss]-"
+            POST_EXCLUDE_REGEXES "[/\\\\][Ss]ystem32[/\\\\]"
+        RUNTIME DESTINATION .)
+    install(FILES pdf-dependencies.conf DESTINATION .)
+else()
+    install(TARGETS duskvtt RUNTIME DESTINATION .)
+endif()
+install(DIRECTORY "${runtime_dir}/assets" "${runtime_dir}/shaders" DESTINATION .)
 
 if(BUILD_TESTING)
     find_package(GTest CONFIG REQUIRED)
@@ -133,6 +190,9 @@ if(BUILD_TESTING)
         Threads::Threads
     )
 
+    if(MSVC)
+        target_link_options(duskvtt_tests PRIVATE /STACK:8388608)
+    endif()
     include(GoogleTest)
-    gtest_discover_tests(duskvtt_tests)
+    gtest_discover_tests(duskvtt_tests WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()

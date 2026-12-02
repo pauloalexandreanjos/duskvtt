@@ -5,6 +5,8 @@
 #include <string>
 
 namespace vtt {
+std::string preparePdfTools(std::stop_token stop);
+
 struct PdfInfo {
   unsigned pages = 0;
   std::string error;
